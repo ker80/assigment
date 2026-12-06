@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MWD Semesters - Jazan University</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wraper">
+<!-- Top Control Bar -->
+<div class="datetime">
+<div class="date">October 11, 2025</div>
+<div class="login"><a href="login.html">Login</a></div>
+<div class="search">
+<input type="text" id="searchitem" placeholder="Search courses..." onkeyup="filterCourses()">
+<button type="button" onclick="filterCourses()">Search</button>
+</div>
+</div>
+
+<!-- Main Banner Headers -->
+<div class="header">
+<div class="logo1">
+<img src="banner1.png" alt="Jazan University Logo">
+</div>
+<div class="banner">
+<img src="banner2.png" alt="Multimedia and Web Technologies">
+</div>
+<div class="logo2">
+<img src="banner3.jpg" alt="Jazan University Campus">
+</div>
+</div>
+
+<!-- Interactive Navigation Controls -->
+<div class="navbar">
+<div class="menuitem1">About</div>
+<div class="dropdown">
+<button class="dropbtn">Programs ▼</button>
+<div class="dropdown-content">
+<a href="#">Multimedia Web Technologies</a>
+<a href="#">Cyber Security</a>
+</div>
+</div>
+<div class="dropdown">
+<button class="dropbtn">Faculty ▼</button>
+<div class="dropdown-content">
+<a href="#">Multimedia Web Technologies</a>
+<a href="#">Cyber Security</a>
+</div>
+</div>
+<div class="menuitem4">Events</div>
+<div class="menuitem5">Contact Us</div>
+</div>
+
+<!-- Primary Application Display Grid -->
+<div class="maincontent">
+<!-- Sidebar Controls -->
+<div class="content1">
+<div class="semester-btn">Semester 1</div>
+<div class="semester-btn">Semester 2</div>
+<div class="semester-btn">Semester 3</div>
+<div class="semester-btn">Semester 4</div>
+</div>
+
+<!-- Responsive Grid Dashboard -->
+<div class="content2" id="coursesContainer">
+<!-- Course 1 -->
+<div class="course-group">
+<div class="course-card">MWD210 - Scripting Programming</div>
+<div class="course-desc">
+<h3>Description of the Course</h3>
+This course introduces basic programmatic scripts used to manage layout logic rules, client interactions, dynamic web assets, interface state parameters, and programmatic frontend configurations.
+</div>
+</div>
+
+<!-- Course 2 -->
+<div class="course-group">
+<div class="course-card">MWD211 - UX Design</div>
+<div class="course-desc">
+<h3>Description of the Course</h3>
+Focuses on modern UI structures, digital interfaces, standard screen composition, human interaction constraints, user-experience design patterns, and platform prototyping strategies.
+</div>
+</div>
+
+<!-- Course 3 -->
+<div class="course-group">
+<div class="course-card">MWD212 - Web Authoring</div>
+<div class="course-desc">
+<h3>Description of the Course</h3>
+This course introduces students to web authoring. Students will learn web authoring concepts, content management techniques, and creating dynamic web pages using authoring tools.
+</div>
+</div>
+
+<!-- Course 4 -->
+<div class="course-group">
+<div class="course-card">MWD213 - Multiplatform Animation</div>
+<div class="course-desc">
+<h3>Description of the Course</h3>
+Covers interactive graphic structures, modern animation states across vector engines, canvas controls, multimedia rendering workflows, and adaptive cross-device screen timeline adjustments.
+</div>
+</div>
+
+<!-- Course 5 -->
+<div class="course-group">
+<div class="course-card">MWD214 - Network Technologies</div>
+<div class="course-desc">
+<h3>Description of the Course</h3>
+Deals with backend systems protocols, server deployments, web connectivity schemas, distributed system infrastructures, resource routing tables, and interface domain structures.
+</div>
+</div>
+
+<!-- Course 6 -->
+<div class="course-group">
+<div class="course-card">MWD215 - Professional Ethics</div>
+<div class="course-desc">
+<h3>Description of the Course</h3>
+Analyzes intellectual property mandates, web compliance structures, computing accessibility standards, security protocols, professional communication frameworks, and corporate systems integrity.
+</div>
+</div>
+
+<div id="notFoundMsg" class="not-found" style="display: none;">Not found</div>
+</div>
+</div>
+
+<div class="footer">
+&copy;2026 Designed by Mohammed Mukkaram Ali, Lecturer, Applied College, Jazan University
+</div>
+</div>
+
+<script>
+function filterCourses() {
+let input = document.getElementById('searchitem').value.toLowerCase();
+let courseGroups = document.getElementsByClassName('course-group');
+let visibleCount = 0;
+for (let i = 0; i < courseGroups.length; i++) {
+let titleText = courseGroups[i].querySelector('.course-card').innerText.toLowerCase();
+let descText = courseGroups[i].querySelector('.course-desc').innerText.toLowerCase();
+if (titleText.includes(input) || descText.includes(input)) {
+courseGroups[i].style.display = "flex";
+visibleCount++;
+} else {
+courseGroups[i].style.display = "none";
+}
+}
+let notFoundMsg = document.getElementById('notFoundMsg');
+if (visibleCount === 0) {
+notFoundMsg.style.display = "block";
+} else {
+notFoundMsg.style.display = "none";
+}
+}
+</script>
+</body>
+</html>
